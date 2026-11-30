@@ -8,7 +8,7 @@ PROJECT_ROOT: Path = Path(__file__).parent.parent
 
 @pytest.mark.parametrize(
     "path",
-    [".venv", ".env", ".pytest_cache", ".ruff_cache", "src/__pycache__"],
+    [".venv", ".env", ".pytest_cache", ".ruff_cache", "src/__pycache__", "data"],
 )
 def test_git_ignores(path: str) -> None:
     result: subprocess.CompletedProcess[str] = subprocess.run(

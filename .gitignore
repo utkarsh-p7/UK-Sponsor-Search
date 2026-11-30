@@ -4,5 +4,8 @@
 .ruff_cache
 __pycache__
 
+# Downloaded data
+/data
+
 # Secrets
 .env
