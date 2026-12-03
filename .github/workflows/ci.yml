@@ -11,6 +11,22 @@ permissions:
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:18
+        env:
+          POSTGRES_USER: sponsors
+          POSTGRES_DB: sponsors
+          # Throwaway database that lives only for this CI run: no password needed.
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U sponsors -d sponsors"
+          --health-interval 2s
+          --health-retries 15
+    env:
+      DATABASE_URL: postgresql://sponsors@127.0.0.1:5432/sponsors
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
@@ -18,5 +34,7 @@ jobs:
         run: uv sync --locked
       - name: Lint
         run: uv run ruff check .
+      - name: Types
+        run: uv run mypy
       - name: Test
         run: uv run pytest
